@@ -1,0 +1,20 @@
+{
+  "name": "astronaz-v3-2",
+  "version": "3.2.0",
+  "description": "Doğum haritası, günlük yorum, numeroloji, yıldızname ve ilişki uyumu sunan AstroNaz uygulaması",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Nazlıcan Kirman",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "circular-natal-horoscope-js": "1.1.0",
+    "express": "^5.2.1",
+    "turkey-neighbourhoods": "^4.0.3"
+  }
+}

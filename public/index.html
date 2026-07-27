@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12052f" />
+  <title>AstroNaz | Doğum Haritası, Numeroloji ve İlişki Uyumu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="space-background" aria-hidden="true">
+    <div class="stars stars-one"></div>
+    <div class="stars stars-two"></div>
+    <div class="nebula nebula-purple"></div>
+    <div class="nebula nebula-blue"></div>
+    <div class="nebula nebula-gold"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="AstroNaz ana sayfa">
+      <span class="brand-orbit">✦</span>
+      <span>
+        <strong>AstroNaz</strong>
+        <small>Astroloji Danışmanı</small>
+      </span>
+    </a>
+    <nav>
+      <a href="#calculator">Harita Oluştur</a>
+      <a href="#relationship">İlişki Uyumu</a>
+      <a href="#astro-guide">Astro Rehber</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>✦</span> Gökyüzünün doğduğun andaki izi</p>
+        <h1>Kendini yıldızların diliyle keşfet.</h1>
+        <p class="hero-description">
+          Doğum haritası, günlük burç yorumu, numeroloji, yıldızname ve iki kişilik ilişki uyumunu
+          tek bir profesyonel astroloji deneyiminde görüntüle.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#calculator">Haritamı Oluştur <span>↘</span></a>
+          <a class="ghost-button" href="#relationship">İlişki Uyumuna Bak</a>
+          <a class="guide-hero-button" href="#astro-guide"><span>✦</span> Astro Rehber</a>
+        </div>
+        <div class="hero-features">
+          <span>☉ Güneş</span>
+          <span>☽ Ay</span>
+          <span>ASC Yükselen</span>
+          <span>∞ Numeroloji</span>
+          <span>♡ Sinastri Özeti</span>
+        </div>
+      </div>
+
+      <div class="cosmic-visual" aria-hidden="true">
+        <div class="orbit orbit-outer">
+          <span class="planet planet-one">☉</span>
+          <span class="planet planet-two">☽</span>
+        </div>
+        <div class="orbit orbit-middle"></div>
+        <div class="zodiac-core">
+          <span>♑</span>
+          <small>ASTRONAZ</small>
+        </div>
+        <div class="floating-card floating-card-one">
+          <span>GÜNEŞ</span>
+          <strong>Temel Kimlik</strong>
+        </div>
+        <div class="floating-card floating-card-two">
+          <span>YÜKSELEN</span>
+          <strong>Dışa Yansıman</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="calculator-section section-shell" id="calculator">
+      <div class="section-heading">
+        <p class="eyebrow"><span>✦</span> Doğum bilgileri</p>
+        <h2>Kişisel doğum haritanı oluştur</h2>
+        <p>Bilgiler, gezegen yerleşimleri ve yükselen hesabı için birlikte değerlendirilir.</p>
+      </div>
+
+      <div class="calculator-layout">
+        <form class="glass-card birth-form" id="birthForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Ad Soyad</label>
+              <input id="name" name="name" type="text" placeholder="Nazlıcan Kirman" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="motherName">Anne Adı <span class="optional-label">Yıldızname için isteğe bağlı</span></label>
+              <input id="motherName" name="motherName" type="text" placeholder="Anne adı" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="gender">Cinsiyet</label>
+              <select id="gender" name="gender" required>
+                <option value="">Seçiniz</option>
+                <option value="female">Kadın</option>
+                <option value="male">Erkek</option>
+                <option value="other">Belirtmek istemiyorum / Diğer</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="birthTime">Doğum Saati</label>
+              <div class="time-input-wrap">
+                <span>◷</span>
+                <input
+                  id="birthTime"
+                  class="js-time"
+                  name="birthTime"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="5"
+                  placeholder="18.00"
+                  aria-describedby="timeHelp"
+                  required
+                />
+              </div>
+              <small id="timeHelp">24 saat formatı kullanılır; AM/PM kullanılmaz.</small>
+            </div>
+
+            <div class="field field-wide">
+              <label>Doğum Tarihi</label>
+              <div class="date-fields">
+                <select id="birthDay" class="js-day" aria-label="Doğum günü" required>
+                  <option value="">Gün</option>
+                </select>
+                <select id="birthMonth" class="js-month" aria-label="Doğum ayı" required>
+                  <option value="">Ay</option>
+                </select>
+                <select id="birthYear" class="js-year" aria-label="Doğum yılı" required>
+                  <option value="">Yıl</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="province">Doğum İli</label>
+              <select id="province" class="js-province" data-district-target="district" required>
+                <option value="">İl seçiniz</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="district">Doğum İlçesi</label>
+              <select id="district" class="js-district" disabled required>
+                <option value="">Önce il seçiniz</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-message hidden" id="formMessage" role="alert"></div>
+
+          <button class="submit-button" id="submitButton" type="submit">
+            <span class="button-label">Doğum Haritamı Oluştur</span>
+            <span class="button-icon">✦</span>
+          </button>
+
+          <p class="form-note">
+            Konum yalnızca yükselen ve ev hesaplamasında kullanılır. İlçe koordinatı bulunamazsa il merkezi yedek olarak kullanılır.
+          </p>
+        </form>
+
+        <div class="info-stack">
+          <aside class="glass-card calculation-info compact-info-card">
+            <span class="info-number">01</span>
+            <h3>Neden il ve ilçe?</h3>
+            <p>Yükselen ve evler, yalnızca doğum gününe göre belirlenmez. Enlem ve boylam gökyüzünün doğu ufkunu değiştirir.</p>
+            <div class="accuracy-list">
+              <div><span>✓</span> İlçe koordinatı</div>
+              <div><span>✓</span> Yerel ufuk hesabı</div>
+              <div><span>✓</span> Placidus ev sistemi</div>
+            </div>
+          </aside>
+
+          <aside class="glass-card calculation-info compact-info-card time-info-card">
+            <span class="info-number">02</span>
+            <h3>Neden doğum saati?</h3>
+            <p>Yükselen yaklaşık iki saatte bir değişebilir; birkaç dakikalık fark özellikle burç sınırlarında ev başlangıçlarını etkileyebilir.</p>
+            <div class="accuracy-list">
+              <div><span>✓</span> 24 saatlik giriş</div>
+              <div><span>✓</span> Saat ve dakika</div>
+              <div><span>✓</span> Yükselen derecesi</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section section-shell hidden" id="resultArea" aria-live="polite">
+      <div id="resultContent"></div>
+    </section>
+
+    <section class="compatibility-section section-shell" id="relationship">
+      <div class="section-heading centered">
+        <p class="eyebrow"><span>♡</span> İki kişilik analiz</p>
+        <h2>İlişki uyumunuzu karşılaştırın</h2>
+        <p>Güneş, Ay, yükselen, Merkür, Venüs ve Mars yerleşimleri üzerinden sembolik bir uyum özeti oluşturulur. Bu bölümde ilçe yerine il merkezi koordinatı kullanılır.</p>
+      </div>
+
+      <form class="glass-card compatibility-form" id="compatibilityForm" novalidate>
+        <div class="people-grid">
+          <section class="person-form-card" data-person="a">
+            <div class="person-title"><span>A</span><div><small>Birinci kişi</small><h3>Kişi A</h3></div></div>
+            <div class="mini-form-grid">
+              <div class="field field-wide"><label for="compatAName">Ad Soyad</label><input id="compatAName" type="text" required /></div>
+              <div class="field field-wide">
+                <label>Doğum Tarihi</label>
+                <div class="date-fields">
+                  <select id="compatADay" class="js-day" required><option value="">Gün</option></select>
+                  <select id="compatAMonth" class="js-month" required><option value="">Ay</option></select>
+                  <select id="compatAYear" class="js-year" required><option value="">Yıl</option></select>
+                </div>
+              </div>
+              <div class="field field-wide"><label for="compatATime">Doğum Saati</label><div class="time-input-wrap"><span>◷</span><input id="compatATime" class="js-time" type="text" maxlength="5" inputmode="numeric" placeholder="18.00" required /></div></div>
+              <div class="field field-wide compatibility-location-field">
+                <label for="compatAProvince">Doğum İli</label>
+                <select id="compatAProvince" class="js-province" required><option value="">İl seçiniz</option></select>
+                <small>Yükselen karşılaştırması için il merkezi koordinatı kullanılır; ilçe gerekmez.</small>
+              </div>
+            </div>
+          </section>
+
+          <div class="relationship-orbit" aria-hidden="true"><span>♡</span><i></i></div>
+
+          <section class="person-form-card" data-person="b">
+            <div class="person-title"><span>B</span><div><small>İkinci kişi</small><h3>Kişi B</h3></div></div>
+            <div class="mini-form-grid">
+              <div class="field field-wide"><label for="compatBName">Ad Soyad</label><input id="compatBName" type="text" required /></div>
+              <div class="field field-wide">
+                <label>Doğum Tarihi</label>
+                <div class="date-fields">
+                  <select id="compatBDay" class="js-day" required><option value="">Gün</option></select>
+                  <select id="compatBMonth" class="js-month" required><option value="">Ay</option></select>
+                  <select id="compatBYear" class="js-year" required><option value="">Yıl</option></select>
+                </div>
+              </div>
+              <div class="field field-wide"><label for="compatBTime">Doğum Saati</label><div class="time-input-wrap"><span>◷</span><input id="compatBTime" class="js-time" type="text" maxlength="5" inputmode="numeric" placeholder="18.00" required /></div></div>
+              <div class="field field-wide compatibility-location-field">
+                <label for="compatBProvince">Doğum İli</label>
+                <select id="compatBProvince" class="js-province" required><option value="">İl seçiniz</option></select>
+                <small>Yükselen karşılaştırması için il merkezi koordinatı kullanılır; ilçe gerekmez.</small>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="form-message hidden" id="compatibilityMessage" role="alert"></div>
+        <button class="submit-button compatibility-submit" id="compatibilityButton" type="submit">
+          <span class="button-label">İlişki Uyumunu Hesapla</span>
+          <span class="button-icon">♡</span>
+        </button>
+      </form>
+
+      <div class="compatibility-result hidden" id="compatibilityResult" aria-live="polite"></div>
+    </section>
+
+    <section class="astro-guide section-shell" id="astro-guide">
+      <div class="section-heading centered">
+        <p class="eyebrow"><span>✦</span> Astro rehber</p>
+        <h2>Haritadaki göstergeler neyi anlatır?</h2>
+      </div>
+      <div class="guide-grid detailed-guide-grid">
+        <article class="guide-card detailed-guide-card"><span>☉</span><div><h3>Güneş</h3><p>Kimlik, irade ve yaşam amacı.</p><ul><li>Soru: “Ben kimim?”</li><li>Burç: Nasıl ifade ettiğini gösterir.</li><li>Ev: En çok parlamak istediğin alanı gösterir.</li></ul></div></article>
+        <article class="guide-card detailed-guide-card"><span>☽</span><div><h3>Ay</h3><p>Duygusal ihtiyaç, alışkanlık ve güven.</p><ul><li>Soru: “Neye ihtiyaç duyuyorum?”</li><li>Burç: Duyguyu işleme biçimini gösterir.</li><li>Ev: Nerede huzur aradığını gösterir.</li></ul></div></article>
+        <article class="guide-card detailed-guide-card"><span>ASC</span><div><h3>Yükselen</h3><p>İlk izlenim, dış tavır ve başlangıç enerjisi.</p><ul><li>Soru: “Hayata nasıl yaklaşıyorum?”</li><li>Burç: Dışarıdan görünen üslubundur.</li><li>Derece: Doğum saatine çok duyarlıdır.</li></ul></div></article>
+        <article class="guide-card detailed-guide-card"><span>☿</span><div><h3>Merkür</h3><p>Zihin, öğrenme ve iletişim.</p><ul><li>Nasıl düşündüğünü anlatır.</li><li>Nasıl öğrendiğini gösterir.</li><li>Konuşma ve yazma tarzını etkiler.</li></ul></div></article>
+        <article class="guide-card detailed-guide-card"><span>♀</span><div><h3>Venüs</h3><p>Sevgi dili, estetik ve değerler.</p><ul><li>İlişkide neyi çekici bulduğunu anlatır.</li><li>Sevgiyi nasıl gösterdiğini belirtir.</li><li>Para ve zevklerle ilişkini renklendirir.</li></ul></div></article>
+        <article class="guide-card detailed-guide-card"><span>♂</span><div><h3>Mars</h3><p>Hareket, arzu, mücadele ve cesaret.</p><ul><li>Nasıl harekete geçtiğini anlatır.</li><li>Öfke ve rekabet tarzını gösterir.</li><li>Enerjiyi hangi alana yönelttiğini açıklar.</li></ul></div></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">✦ AstroNaz</div>
+    <p>Astroloji, numeroloji ve yıldızname içerikleri eğlence ve kişisel farkındalık amaçlıdır; bilimsel veya profesyonel danışmanlık yerine geçmez.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
